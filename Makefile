@@ -1,31 +1,16 @@
-# gitpulse multi-language showcase Makefile
-
-.PHONY: all python cpp rust clean help
-
-all: python cpp
-
-python:
-	@echo ">>> Running Python metrics example"
-	python3 examples/python/metrics.py
-
-cpp: examples/cpp/metrics
-	@echo ">>> Running C++ metrics example"
-	./examples/cpp/metrics
-
-examples/cpp/metrics: examples/cpp/metrics.cpp
-	g++ -std=c++17 -O2 -o $@ $<
-
-rust:
-	@echo ">>> Building & running Rust example (requires cargo)"
-	cd examples/rust && cargo run --quiet
-
-clean:
-	rm -f examples/cpp/metrics
-	cd examples/rust && cargo clean 2>/dev/null || true
+.PHONY: help python preview clean
 
 help:
-	@echo "Available targets:"
-	@echo "  make python   - run Python metrics"
-	@echo "  make cpp      - build & run C++ metrics"
-	@echo "  make rust     - run Rust example"
-	@echo "  make clean    - remove build artifacts"
+	@echo "gitpulse commands:"
+	@echo "  make python    - Run the Python metrics helper"
+	@echo "  make preview   - Open the static HTML preview"
+	@echo "  make clean     - Remove temporary files"
+
+python:
+	python3 scripts/metrics.py
+
+preview:
+	@echo "Open public/preview.html in your browser"
+
+clean:
+	@echo "Nothing to clean yet"

@@ -1,6 +1,7 @@
-# GitHub Achievements Progress
+# Achievements Progress
 
-Tracking progress toward max badges using this repo.
+Tracking progress on GitHub profile achievements while building this project.
 
 - Pull Shark
 - Pair Extraordinaire
+- YOLO / Quickdraw (already earned)

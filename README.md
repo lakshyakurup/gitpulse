@@ -65,7 +65,7 @@ flowchart LR
 | Language       | TypeScript              | Type safety                      |
 | Styling        | Tailwind CSS            | Utility-first design             |
 | Data Fetching  | GitHub REST / GraphQL   | Live metrics                     |
-| Caching        | Client-side + SWR/React Query | Reduce API calls            |
+| Caching        | Client-side + SWR       | Reduce API calls                 |
 | Scripts        | Python 3                | Offline metrics helpers          |
 | Build          | Makefile                | Common developer commands        |
 
@@ -80,12 +80,10 @@ gitpulse/
 │   │   ├── layout.tsx
 │   │   ├── page.tsx
 │   │   └── globals.css
-│   ├── components/          # UI components
 │   ├── lib/                 # Core logic (metrics, api)
 │   └── types/               # TypeScript interfaces
 ├── scripts/                 # Python helpers
 ├── public/                  # Static assets
-├── examples/                # Language demos (optional)
 ├── Makefile
 ├── package.json
 └── README.md
