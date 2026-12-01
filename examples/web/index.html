@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gitpulse – Live Metrics Preview</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>gitpulse</h1>
+    <p>Real-time developer portfolio & telemetry dashboard</p>
+  </header>
+
+  <main class="grid">
+    <div class="card">
+      <h2>Stars</h2>
+      <p class="metric" id="stars">0</p>
+    </div>
+    <div class="card">
+      <h2>Forks</h2>
+      <p class="metric" id="forks">0</p>
+    </div>
+    <div class="card">
+      <h2>Open PRs</h2>
+      <p class="metric" id="prs">0</p>
+    </div>
+    <div class="card">
+      <h2>Latency</h2>
+      <p class="metric">&lt;200ms</p>
+    </div>
+  </main>
+
+  <script>
+    // Tiny demo animation
+    const animate = (id, target) => {
+      let current = 0;
+      const el = document.getElementById(id);
+      const timer = setInterval(() => {
+        current += Math.ceil(target / 30);
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = current;
+      }, 40);
+    };
+    animate("stars", 42);
+    animate("forks", 7);
+    animate("prs", 3);
+  </script>
+</body>
+</html>
